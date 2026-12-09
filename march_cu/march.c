@@ -70,6 +70,7 @@ int main (int argc, char** argv) {
   cweight  = 8200;
   downexp  = 0.3;
   fraction = 0.02;
+  wmeps    = 0.1;
 
   int i;
   for (i = 1; i < argc; i++)
@@ -126,6 +127,11 @@ int main (int argc, char** argv) {
     if (strcmp(argv[i], "-sli") == 0) { sl_iter    = strtoul (argv[i+1], NULL, 10); }
     if (strcmp(argv[i], "-dli") == 0) { dl_iter    = strtoul (argv[i+1], NULL, 10); }
     if (strcmp(argv[i], "-e"  ) == 0) { downexp    = atof (argv[i+1]); }
+    if (strcmp(argv[i], "-wmkey" ) == 0) { wmkey  = wm_make_key (argv[i+1]); }
+    if (strcmp(argv[i], "-wmvar" ) == 0) { wmvar  = 1; }
+    if (strcmp(argv[i], "-wmeps" ) == 0) { wmeps  = atof (argv[i+1]); }
+    if (strcmp(argv[i], "-wmdir" ) == 0) { wmdir  = 1; }
+    if (strcmp(argv[i], "-wmfill") == 0) { wmfill = 1; }
     if (strcmp(argv[i], "-f"  ) == 0) { fraction   = atof (argv[i+1]); } }
 
   if ((mode != PLAIN_MODE) && (quiet_mode == 0)) {

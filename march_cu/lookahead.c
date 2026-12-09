@@ -781,6 +781,39 @@ int get_signedBranchVariable () {
 #endif
 //	printf("secelted %i at %i with diff %i\n", maxDiffVar * maxDiffSide, nodeCount, (int) maxDiffScore );
 
+  if (wmvar) {
+    int greenVar = 0, greenSide = 0, *words = malloc (sizeof (int) * (depth + 2));
+    double greenScore = -1;
+
+    memcpy (words, trail, sizeof (int) * depth);
+    qsort (words, depth, sizeof (int), wm_compare);
+    words[depth] = 0;
+
+    for (i = 0; i < lookaheadArrayLength; i++) {
+      int varnr = lookaheadArray[ i ];
+
+      if ((only_reduced_variables_flag == 0) &&
+          ((VeqDepends[ varnr ] == EQUIVALENT) ||
+           ((TernaryImpReduction[ varnr] == 0) && (TernaryImpReduction[-varnr] == 0))))
+        continue;
+
+      if (IS_NOT_FORCED(varnr)) {
+        left  = 1024 * WNBCounter[ varnr] + 0.0;
+        right = 1024 * WNBCounter[-varnr] + 0.0;
+        diffScore = left * right + left + right;
+        words[depth + 1] = varnr;
+
+        if ((diffScore >= (1 - wmeps) * maxDiffScore) && (diffScore > greenScore) &&
+            wm_green (wmkey, "CUBE", words, depth + 2, 0.5)) {
+          greenScore = diffScore;
+          greenVar   = varnr;
+          greenSide  = (left > right)? -1 : 1; } } }
+
+    if (greenVar) {
+      maxDiffVar  = greenVar;
+      maxDiffSide = greenSide; }
+    free (words); }
+
   if (seed && (rand () % 2))
     maxDiffSide *= -1;
 

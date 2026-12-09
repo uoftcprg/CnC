@@ -669,6 +669,9 @@ int march_solve_rec() {
 	}
 	while( (percentage_forced > 50.0) || (branch_literal == 0) );
 
+	if (wmdir)
+	    branch_literal = wm_phase (wmkey, NR(branch_literal)) ? NR(branch_literal) : -NR(branch_literal);
+
 	_percentage_forced = percentage_forced;
 
 	if (gah && depth == 0) {
@@ -1624,7 +1627,8 @@ void printSolution (const int orignrofvars) {
   printf ("v");
   int i; for (i = 1; i <= orignrofvars; i++) {
     if      (timeAssignments[i] ==  VARMAX   ) printf(" %i",  i);
-    else if (timeAssignments[i] == (VARMAX+1)) printf(" %i", -i); }
+    else if (timeAssignments[i] == (VARMAX+1)) printf(" %i", -i);
+    else if (wmfill) printf(" %i", wm_phase (wmkey, i) ? i : -i); }
   printf(" 0\n");
 
   int pos = 0, neg = 0;

@@ -7,6 +7,8 @@
 #ifndef __COMMON_H__
 #define __COMMON_H__
 
+#include "wm.h"
+
 /*
         --------------------------------------------------------------------------------------------------------------
         -------------------------------------------------[ defines ]--------------------------------------------------
@@ -492,5 +494,10 @@ long long lookAheadCount;
 int unitResolveCount;
 int necessary_assignments;
 int lookDead, mainDead;
+
+/* watermark */
+wm_key wmkey;
+int wmvar, wmdir, wmfill;
+double wmeps;
 
 #endif
